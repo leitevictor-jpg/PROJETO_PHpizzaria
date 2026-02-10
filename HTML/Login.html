@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Pizzaria</title>
+    <link rel="stylesheet" href="/css/Login.css">
+    <link rel="icon" href="/Imagens/logoBackgroud.png">
+</head>
+
+    <footer class="login-footer">
+    <span> © 2025 Pizza Hub - Todos os direitos reservados. </span>
+    </footer>
+
+<body>
+
+    <img src="/Imagens/logoBackgroud.png" alt="Logo da Pizzaria" class="logo">
+    <a href="/HTML/inicio.html" class="btn-voltar">SOBRE NÓS</a>
+    
+    <div class="wrapper">
+        <span class="bg-animate"></span>
+        <span class="bg-animate2"></span>
+
+        <div class="form-box login"> 
+            <h2 class= "animation" style="--i:0;" >Login</h2>
+            <form action="#">
+                <div class="input-box animation" style="--i:1;">
+                    <input type="text" required>
+                    <label>Usuário</label>
+                </div>
+
+                <div class="input-box animation" style="--i:2; ">
+                    <input type="password" required>
+                    <label>Senha</label>
+                </div>
+
+                <button type="submit" class="btn animation" style="--i:3; ">Login</button>
+
+                <div class="logreg-link animation" style="--i:4; ">
+                    <p>Ainda não possui conta? 
+                        <a href="#" class="register-link">Registrar</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+        <div class="info-text login">
+            <h2 class= "animation" style="--i:0;" > BEM VINDO <BR>DE VOLTA!</h2>
+            <p  class= "animation" style="--i:1;" > Sua próxima pizza te espera...</p>
+
+        </div>
+
+        <div class="form-box register"> 
+            <h2 class ="animation" >Cadastro</h2>
+            <form action="#">
+                <div class="input-box animation">
+                    <input type="text" required>
+                    <label>Usuário</label>
+                </div>
+
+                 <div class="input-box animation">
+                    <input type="text" required>
+                    <label>Telefone</label>
+                </div>
+
+                <div class="input-box animation">
+                    <input type="password" required>
+                    <label>Senha</label>
+                </div>
+
+                <button type="submit" class="btn animation">Cadastrar</button>
+
+                <div class="logreg-link animation">
+                    <p>Já possui conta? 
+                        <a href="#" class="login-link">Entrar</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+        
+        <div class="info-text register" >
+            <h2 class = "animation" >CRIAR LOGIN</h2>
+            <p class = "animation" >Cadastre-se para escolher sua <br>PIZZA!</p>
+
+        </div>
+
+    </div>
+
+
+    <script src="/js/config.js"></script>
+    <script src="/js/Login.js"></script>
+
+    <footer class="login-footer">
+    <span>© 2025 Pizza Hub - Todos os direitos reservados.</span>
+    <a href="/HTML/Gerente.html" class="gerente-link">Acesso para Gerente</a>
+    </footer>
+
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tela de Pedido</title>
+  <link rel="stylesheet" href="/css/PEDI.css">
+  <link rel="icon" href="/Imagens/logoBackgroud.png">
+</head>
+<body>
+
+  <!-- === FAIXA SUPERIOR === -->
+  <div class="topbar">
+    <button id="sairBtn" class="sair-btn">Sair</button>
+    
+    <div class="topbar-center">
+      <button class="nav-btn active">MENU</button>
+      <button id="btnMeusPedidos" class="nav-btn">
+        Meus Pedidos
+        <span id="notifPedidos" class="badge hidden">0</span>
+      </button>
+    </div>
+
+    <button id="btnConfig" class="settings-btn" title="Configurações">⚙️</button>
+  </div>
+
+  <!-- === Container de Meus Pedidos === -->
+  <div id="pedidosContainer"></div>
+
+<!-- GRID AUTOMÁTICA DE PIZZAS VINDAS DO BACKEND -->
+<section id="container-pizzas" class="stage"></section>
+  
+
+  <!-- === CARRINHO FLOUTANTE === -->
+  <div class="cart-fab" id="cartFab" title="Ver carrinho">
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23071024'><path d='M7 4h-2l-1 2h2l2 9h9l2-7H9'/></svg>" alt="carrinho">
+    <div class="cart-count" id="cartCount">0</div>
+  </div>
+
+  <div class="cart-drawer" id="cartDrawer">
+    <h3 style="margin-top:0">Seu Carrinho</h3>
+    <div id="cartList"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div class="cart-total-label">Total:</div>
+      <div style="font-weight:800">R$ <span id="cartTotal">0</span></div>
+    </div>
+  </div>
+
+  <button class="checkout" id="checkoutBtn">Fazer Pedido</button>
+
+   <!-- painel lateral de detalhes -->
+    <aside class="details hidden" id="details">
+      <div class="title">
+        <div id="details-emoji" style="width:56px;height:56px;border-radius:10px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;font-size:28px"></div>
+        <h2 id="details-name"></h2>
+        <div class="pizza-flavor" id="details-flavor"></div>
+        </div>
+      </div>
+
+      <div class="pizza-visual">
+        <div class="pizza-svg" id="pizzaSVGwrap">
+          <!-- SVG das fatias será injetado aqui -->
+        </div>
+        <div style="flex:1">
+          <div class="sizes" id="sizeBtns">
+            <button data-size="P">P</button>
+            <button data-size="M" class="active">M</button>
+            <button data-size="G">G</button>
+          </div>
+
+          <div class="price">R$ <span id="price">20</span></div>
+
+          <div class="add-row">
+            <button id="addBtn">+ Adicionar</button>
+            <div style="color:var(--muted);font-size:13px">Quantidade selecionada: <span id="selectedQty">1</span></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  
+  <script src="/js/config.js"></script>
+  <script src="/js/PEDI.js"></script>
+</body>
+</html>

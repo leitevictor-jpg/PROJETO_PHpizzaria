@@ -1,0 +1,101 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fff8f0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.container {
+  text-align: center;
+}
+
+.logo {
+  width: 140px;
+  margin-bottom: 20px;
+}
+
+.titulo {
+  font-size: 1.8rem;
+  color: #5a2d0c;
+  margin-bottom: 25px;
+}
+
+.pix-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pix-botao {
+  background: #fff;
+  border: 2px solid #b37a4c;
+  border-radius: 18px;
+  padding: 25px 35px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #5a2d0c;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+}
+
+.pix-botao:hover {
+  background: #f4e1ce;
+  transform: scale(1.05);
+}
+
+.emoji {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.pix-info {
+  display: none;
+  margin-top: 25px;
+  text-align: center;
+  color: #333;
+  font-size: 1rem;
+}
+
+.qrcode {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.girar {
+  animation: girar 0.8s ease-in-out;
+}
+
+@keyframes girar {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.btn-voltar {
+    position: absolute;
+    top: 65px;  
+    right: 20px; 
+    background-color: #9b470a;        /* define cor marrom clara */
+    color: #ff7300;                     /* cor do texto do botão */
+    text-decoration: none;            /* remove sublinhado do link */
+    padding: 8px 16px;                /* espaço interno do botão */
+    border-radius: 8px;               /* bordas arredondadas */
+    font-weight: bold;                /* deixa o texto em negrito */
+    transition: background-color 0.6s;/* anima a cor ao passar o mouse */    
+}
+
+.btn-voltar:hover {
+    background-color:#b6784b;      /* muda para marrom mais escuro no hover */
+}
+
+

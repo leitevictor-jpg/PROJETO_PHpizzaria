@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIZZA HUB — Pagamento (Comer Aqui)</title>
+  <link rel="stylesheet" href="/css/pagamentoAqui.css">
+  <link rel="icon" href="/Imagens/logoBackgroud.png">
+</head>
+
+<body>
+  <div class="container">
+    <a href="/HTML/PEDI.html" class="btn-voltar"> Voltar </a>
+    <img src="/Imagens/logoBackgroud.png" alt="Logo Pizza Hub" class="logo">
+    <h1 class="titulo">Escolha sua forma de pagamento</h1>
+
+    <div class="opcoes">
+      <div class="opcao" id="btnPix">
+        <span class="emoji">💸</span>
+        <span>PIX</span>
+      </div>
+
+      <div class="opcao" id="btnCartao">
+        <span class="emoji">💳</span>
+        <span>Passar Cartão</span>
+      </div>
+
+      <div class="opcao" id="btnDinheiro">
+        <span class="emoji">💰</span>
+        <span>Dinheiro</span>
+      </div>
+    </div>
+
+    <!-- Informações do PIX (ocultas inicialmente) -->
+    <div class="pix-info" id="pixInfo">
+      <img src="/Imagens/QrCode.png" alt="QR Code PIX" class="qrcode">
+      <p><strong>Nome:</strong> Pizza HUB - Santana</p>
+      <p><strong>Chave (CPF):</strong> 123.456.789-00</p>
+    </div>
+
+    <!-- Mensagem de sucesso -->
+    <div class="mensagem" id="mensagem">
+      Pagamento realizado com sucesso! ✅
+    </div>
+  </div>
+
+  <script src="/js/pagamentoAqui.js"></script>
+</body>
+
+</html>

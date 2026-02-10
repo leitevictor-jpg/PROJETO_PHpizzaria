@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #ff9e4a;
+  animation: piscar 3s infinite alternate;
+}
+
+@keyframes piscar {
+  0% { background-color: #e18d3a; }
+  100% { background-color: #ff7a00; }
+}
+
+.container {
+  text-align: center;
+  color: #2d2d2d;
+}
+
+.logo {
+  width: 220px;
+  margin-bottom: 10px;
+}
+
+.titulo {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.texto {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 35px;
+}
+
+.opcoes {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.opcao {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px 30px;
+  width: 250px;
+  height: 180px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.opcao:hover {
+  background: #674018; /* bege escuro */
+  transform: translateY(-5px);
+}
+
+.opcao img {
+  width: 110px;
+  height: 110px;
+  margin-bottom: 10px;
+}
+
+.opcao span {
+  display: block;
+  font-weight: 600;
+  color: #222;
+}
+
+
+
+
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #ff9e4a;
+}
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  z-index: 100;
+}
+
+.top-bar button {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.top-bar button:hover {
+  background: #d9363e;
+}
+
+.top-bar span {
+  font-weight: 600;
+  color: #222;
+  font-size: 14px;
+}
+
+/* Ajusta o container para não ficar embaixo da barra */
+.container {
+  text-align: center;
+  color: #2d2d2d;
+  padding-top: 70px; /* espaço para a top-bar */
+}
+
+
+#containerLocalizacao {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  width: 300px;
+  position: absolute;
+  top: 250px; /* Ajuste conforme necessidade */
+  right: 20px; /* Aparece do lado direito */
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#containerLocalizacao h3 {
+  margin-top: 0;
+  text-align: center;
+}
+
+#containerLocalizacao input {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  box-sizing: border-box;
+}
+
+#btnSalvarLocalizacao {
+  width: 100%;
+  padding: 10px;
+  background-color: green;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#btnSalvarLocalizacao:hover {
+  background-color: darkgreen;
+}

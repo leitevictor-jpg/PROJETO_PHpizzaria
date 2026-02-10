@@ -1,0 +1,924 @@
+:root {
+  --bg:#f9f9f9;
+  --card:#ffc79f;
+  --accent:#f59e0b;
+  --muted:#6b7280;
+  --glass: rgba(0,0,0,0.03);
+   --topbar-h: 64px;
+}
+
+* { box-sizing: border-box; }
+
+/* ============================================================= */
+/* ======================== FUNDO ============================== */
+/* ============================================================= */
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background-image: url('Backgroud_inicio.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #111827;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================= */
+/* ======================== TOPBAR ============================= */
+/* ============================================================= */
+
+.topbar {
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 28px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 1000;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+  position: relative;
+  transition: color .3s;
+}
+
+.nav-btn:hover { color: #fff5e6; }
+
+.nav-btn::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: width .3s;
+}
+
+.nav-btn:hover::after,
+.nav-btn.active::after {
+  width: 100%;
+}
+
+.sair-btn,
+.settings-btn {
+  background: white;
+  color: var(--accent);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sair-btn:hover,
+.settings-btn:hover {
+  background: #f3f3f3;
+}
+
+/* ============================================================= */
+/* ======================= GRID DAS PIZZAS ===================== */
+/* ============================================================= */
+
+.stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 220px); /* largura fixa das pizzas */
+  grid-auto-rows: auto;
+  gap: 12px 15px;        /* row-gap e column-gap */
+  padding: 18px;
+  justify-content: start; /* alinha à esquerda em CSS Grid */
+  max-width: 1100px;
+  margin: 0 auto;
+
+  /* Transição suave */
+  transition: transform 0.35s ease;
+}
+
+/* Quando o painel de detalhes estiver aberto, move o grid para a esquerda */
+.stage.shifted-left {
+  transform: translateX(-250px); /* largura do painel de detalhes */
+}
+
+/* CARD */
+.pizza-card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform .28s ease, box-shadow .28s ease;
+  min-width: 220px;
+  aspect-ratio: auto;
+}
+
+.pizza-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* IMAGEM */
+.pizza-img {
+  width: 100px;
+  height: 100px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pizza-img img {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.pizza-name { 
+  font-weight: 600;
+  text-align: center;
+}
+
+.pizza-flavor { 
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* SELEÇÃO (JS aplica .selected) */
+.pizza-card.selected {
+  filter: brightness(1.5);
+  box-shadow: 0 0 0 4px #a95500 inset;
+}
+
+/* ============================================================= */
+/* ======================== CARRINHO =========================== */
+/* ============================================================= */
+
+.cart-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: linear-gradient(180deg,var(--accent),#ff9e2a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.cart-fab img {
+  width: 28px;
+  height: 28px;
+}
+
+.cart-count {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  background: white;
+  color: #111827;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* Gaveta */
+.cart-drawer {
+  position: fixed;
+  right: 22px;
+  bottom: 100px;
+  width: 360px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px;
+  max-height: 60vh;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  overflow-y: auto;
+  display: none;
+}
+
+.cart-drawer.open {
+  display: block;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.03);
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.cart-item button {
+  background: transparent;
+  border: none;
+  color: #f87171;
+  cursor: pointer;
+}
+
+.checkout {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  background: linear-gradient(90deg,var(--accent),#ffb86b);
+  border: none;
+  padding: 12px 20px;
+  color: #111;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+  z-index: 1100;
+  pointer-events: auto;
+}
+
+/* ============================================================= */
+/* =================== MEUS PEDIDOS ============================ */
+/* ============================================================= */
+
+#pedidosContainer {
+  position: fixed;
+  inset: 60px 0 0 0;
+  background: rgba(249, 249, 249, 0.98);
+  padding: 18px;
+  display: none;
+  overflow-y: auto;
+  z-index: 950;
+  pointer-events: none; /* 🔥 */
+}
+
+#pedidosContainer.show {
+  display: block;
+  pointer-events: auto; /* 🔥 */
+}
+
+
+#pedidosContainer.show {
+  display: block;
+}
+
+#pedidosContainer table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+}
+
+#pedidosContainer th, 
+#pedidosContainer td {
+  border: 1px solid #a16207;
+  text-align: center;
+  padding: 8px;
+}
+
+#pedidosContainer thead tr:first-child {
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+/* ============================================================= */
+/* =================== CONTAINNER ADICIONAR ==================== */
+/* ============================================================= */
+
+
+ /* Containner dos tamanhos */
+.details {
+  position: fixed;
+  top: 60px;
+  right: 22px;
+  width: 420px;       /* largura do painel */
+  height: auto;       /* altura se ajusta ao conteúdo */
+  background: #f9cdae;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  z-index: 500;
+  pointer-events: auto;
+  overflow: hidden;   /* garante que nada ultrapasse o painel */
+  contain: layout paint;
+}
+
+/* Títulos e blocos internos */
+.details .title,
+.details .pizza-visual,
+.details .sizes,
+.details .price,
+.details .add-row {
+  flex-shrink: 0;       /* não encolhem */
+  width: 100%;          /* ocupam 100% do painel */
+  box-sizing: border-box;
+}
+
+.details.hidden {
+  transform: translateX(120%);
+  pointer-events: none;   /* 🔥 ESSENCIAL */
+}
+
+/* Botões de tamanho */
+.details .sizes button {
+  flex: 1;              /* divide igualmente o espaço */
+  min-width: 0;         /* evita overflow */
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0,0,0,0.03);
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Linha de quantidade e adicionar */
+.details .add-row {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;      /* evita overflow */
+}
+
+.details .add-row button {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: #111827;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+
+/* Container da pizza fatiada (semi-transparente) */
+.pizza-visual{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-top:18px;
+}
+.pizza-svg{
+  width:220px;
+  height:220px;
+  background: rgba(255,255,255,0.1); /* efeito sobreposto */
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Botões de tamanho e preço */
+.sizes{ display:flex; gap:8px; margin-top:12px; }
+.sizes button{
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  background:rgba(0,0,0,0.03);
+  color:inherit;
+  cursor:pointer;
+  transition:transform .16s ease, background .16s;
+}
+.sizes button.active{
+  background:linear-gradient(90deg,var(--accent), #ffb86b);
+  color:#111827;
+  font-weight:700;
+}
+
+.price{ margin-top:12px; font-size:20px; font-weight:700; }
+
+.add-row{ display:flex; align-items:center; gap:12px; margin-top:14px; }
+.add-row button{ background:var(--accent); border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; }
+
+.stage,
+body {
+  pointer-events: auto;
+}
+
+/* ============================================================= */
+/* ===================== NOTIFICAÇÕES - TESTE ======================== */
+/* ============================================================= */
+
+/* ===== BADGE DE NOTIFICAÇÃO ===== */
+.badge {
+  background: red;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+  margin-left: 6px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ===== STATUS DO PEDIDO ===== */
+
+.badge {
+  background: red;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+  margin-left: 6px;
+}
+
+/* ===== BOLINHA NO PEDIDO ===== */
+.notif-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 8px;
+}
+
+/* cores */
+.notif-pendente {
+  background: #5a3a1a; /* marrom escuro */
+}
+
+.notif-preparo {
+  background: #f1c40f; /* amarelo */
+}
+
+.notif-finalizado {
+  background: #2ecc71; /* verde */
+}
+
+/* ===== BOTÕES ===== */
+.btn-preparar {
+  background: white;
+  border: 2px solid #f1c40f;
+  color: #f1c40f;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.btn-preparar.ativo {
+  background: #f1c40f;
+  color: white;
+}
+
+.btn-finalizar {
+  background: white;
+  border: 2px solid #2ecc71;
+  color: #2ecc71;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+
+/* ===== BOLINHA NO PEDIDO ===== */
+.pedido-wrapper {
+  position: relative;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  background: red;
+  border-radius: 50%;
+}
+
+/* ===============================
+   UTILITÁRIOS
+================================ */
+.hidden {
+  display: none;
+}
+
+/* ===============================
+   WRAPPER DO PEDIDO
+================================ */
+.pedido-wrapper {
+  position: relative;
+}
+
+/* ===============================
+   BOLINHA DE NOTIFICAÇÃO
+================================ */
+.notif-dot {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  background: red;
+  border-radius: 50%;
+}
+
+/* ===============================
+   MUDANÇA DE STATUS
+================================ */
+
+/* destaque temporário da linha do status */
+tr.status-highlight {
+  background-color: #4caf50;
+  color: #fff;
+  animation: fadeRow 2.5s forwards;
+}
+
+/* garante que texto interno continue legível */
+tr.status-highlight td,
+tr.status-highlight th,
+tr.status-highlight span {
+  color: inherit;
+}
+
+@keyframes fadeRow {
+  0% {
+    background-color: #4caf50;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+
+
+
+
+/* ============================================================= */
+/* ===================== RESPONSIVIDADE ======================== */
+/* ============================================================= */
+
+/* ---------- TABLETS (até 1024px) ---------- */
+@media (max-width: 1024px) {
+
+  .topbar {
+    padding: 10px 16px;
+  }
+
+  .stage {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .pizza-card {
+    padding: 14px;
+  }
+
+  /* Painel de detalhes vira modal lateral */
+  .details {
+    width: 360px;
+    right: 12px;
+    top: 70px;
+  }
+
+  .pizza-svg {
+    width: 180px;
+    height: 180px;
+  }
+
+  .cart-drawer {
+    width: 320px;
+    right: 12px;
+  }
+}
+
+/* ---------- CELULARES GRANDES (até 768px) ---------- */
+@media (max-width: 768px) {
+
+  /* Topbar mais compacta */
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar-center {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  /* Grid mais confortável */
+  .stage {
+    grid-template-columns: repeat(2, 1fr);
+    padding-bottom: 120px; /* espaço para botão */
+  }
+
+  .pizza-card {
+    aspect-ratio: auto;
+  }
+
+  /* Painel de detalhes vira bottom-sheet */
+  .details {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+    transform: translateY(100%);
+    transition: transform .35s ease;
+    z-index: 1001;
+  }
+
+  .details.hidden {
+    transform: translateY(100%);
+  }
+
+  .details:not(.hidden) {
+    transform: translateY(0);
+  }
+
+  .pizza-visual {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pizza-svg {
+    width: 160px;
+    height: 160px;
+  }
+
+  /* Carrinho */
+  .cart-drawer {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    bottom: 90px;
+    max-height: 50vh;
+  }
+
+  .checkout {
+    width: calc(100% - 32px);
+    bottom: 16px;
+  }
+}
+
+/* ---------- CELULARES PEQUENOS (até 480px) ---------- */
+@media (max-width: 480px) {
+
+  body {
+    background-attachment: scroll;
+  }
+
+  .nav-btn {
+    font-size: 14px;
+  }
+
+  .sair-btn,
+  .settings-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .stage {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pizza-img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .pizza-name {
+    font-size: 15px;
+  }
+
+  .pizza-flavor {
+    font-size: 12px;
+  }
+
+  /* Painel de detalhes */
+  .details {
+    padding: 16px;
+  }
+
+  .sizes {
+    gap: 6px;
+  }
+
+  .sizes button {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  .add-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-row button {
+    width: 100%;
+  }
+
+  /* Carrinho flutuante */
+  .cart-fab {
+    width: 56px;
+    height: 56px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 1100;
+  }
+
+  .cart-fab img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.cart-fab,
+.checkout {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: auto;
+}
+
+.details.hidden * {
+  pointer-events: none !important;
+}
+
+#cartDrawer {
+  position: fixed;
+  top: calc(var(--topbar-h) + 12px);
+  right: 16px;
+
+  width: 320px;
+  max-width: calc(100vw - 32px);
+
+  background: #f59e0b;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px #966106 rgba(0,0,0,.45);
+
+  padding: 12px;
+
+  /* Começa fechado */
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  pointer-events: none;
+
+  transition: opacity .25s ease, transform .25s ease;
+
+  z-index: 5000;
+}
+
+
+#cartDrawer.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+#cartList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  max-height: 320px;  /* LIMITE */
+  overflow-y: auto;
+}
+
+.cart-header {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.cart-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(227, 47, 15, 0.1);
+}
+
+
+#container-pizzas {
+  position: relative;
+  z-index: 1;
+  transition: filter 0.3s ease;
+}
+
+body.cart-open #container-pizzas {
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* Título "Seu Carrinho" */
+.cart-drawer h3 {
+  color: #ffffff;
+}
+
+/* Texto geral do carrinho */
+.cart-drawer {
+  color: #ffffff;
+}
+
+/* Valor total R$ */
+#cartTotal {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* Nome da pizza */
+.cart-item strong {
+  color: #110404;
+}
+
+/* Quantidade e preço (ex: 2 x R$ 20,00) */
+.cart-item div {
+  color: #03070f;
+}
+
+/* Botão remover */
+.cart-item button {
+  color: #ef4444; /* vermelho */
+  font-weight: 700;
+}
+
+.cart-item button:hover {
+  text-decoration: underline;
+}
+
+/* Label "Total:" */
+.cart-total-label {
+  color: #328307; /* verde */
+  font-weight: 800;
+}
+
+/* MEUS PEDIDOS
+/* === Botão do pedido === */
+.pedido-titulo {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #fff3e0;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: backgroud 0.25s ease;
+}
+
+.pedido-titulo:hover {
+  background: #ffe0b2;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

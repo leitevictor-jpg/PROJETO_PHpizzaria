@@ -1,0 +1,301 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.card-pizza {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Área da foto */
+.circle-outer {
+    transition: all 0.45s ease;
+}
+
+/* Nome */
+.card-pizza h4 {
+    transition: all 0.45s ease;
+    font-size: 1.6rem;
+}
+
+/* Texto começa invisível */
+.card-pizza p {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.45s ease;
+}
+
+/* ESTADO NORMAL (sem hover) */
+.card-pizza:not(:hover) .circle-outer {
+    transform: scale(1.35);
+    margin-top: 70px;
+}
+
+.card-pizza:not(:hover) h4 {
+    margin-top: 40px;
+}
+
+/* ESTADO HOVER */
+.card-pizza:hover .circle-outer {
+    transform: scale(1);
+    margin-top: 0;
+}
+
+.card-pizza:hover h4 {
+    margin-top: 10px;
+}
+
+.card-pizza:hover p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+body {
+    background-image: url('/Imagens/Backgroud_inicio.jpg'); /* caminho da imagem */
+    background-size: cover;      /* faz a imagem cobrir toda a tela */
+    background-position: center; /* centraliza a imagem */
+    background-repeat: no-repeat;/* evita que repita */
+    background-attachment: fixed;/* efeito “fixo” ao rolar */
+}
+
+/* Cabeçalho como faixa inteira */
+#header {
+    background-color: rgb(131, 66, 41);
+    padding: 20px 0;
+    text-align: center;
+    color: white;
+}
+
+#header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+#header h3 {
+    font-size: 1.2rem;
+    font-weight: normal;
+}
+
+/* Carrossel centralizado em retângulo */
+.carousel-container {
+    max-width: 405px;       /* largura do retângulo */
+    margin: 30px auto;      /* centraliza horizontalmente */
+    border-radius: 15px;    /* bordas arredondadas */
+    overflow: hidden;       /* corta as bordas da imagem */ 
+    box-shadow: 0 6px 18px rgba(148, 82, 2, 0.782); /* sombra opcional */
+}
+
+
+.carousel-inner img {
+    width: 100%;            /* ocupa toda a largura do container */
+    height: 375px;          /* altura fixa */
+    object-fit: cover;      /* ajusta a imagem sem deformar */
+}
+
+/* Organiza o cabeçalho em linha: texto à esquerda, botão à direita */
+.header-content {  
+    display: flex;                    /* cria layout flexível com texto + botão */
+    justify-content: space-between;   /* separa: texto de um lado, botão do outro */
+    align-items: center;              /* centraliza verticalmente o conteúdo */
+    padding: 0 30px;                  /* espaçamento lateral */
+}
+
+/* Centraliza o texto dentro do cabeçalho */
+.header-text {
+    text-align: center;               /* centraliza o texto dentro da área */
+    flex: 1;                          /* ocupa o espaço central, empurrando o botão p/ direita */
+}
+
+/* Botão “Acessar” */
+.btn-acessar {
+    background-color: #c89b7b;        /* define cor marrom clara */
+    color: white;                     /* cor do texto do botão */
+    text-decoration: none;            /* remove sublinhado do link */
+    padding: 8px 16px;                /* espaço interno do botão */
+    border-radius: 8px;               /* bordas arredondadas */
+    font-weight: bold;                /* deixa o texto em negrito */
+    transition: background-color 0.3s;/* anima a cor ao passar o mouse */
+}
+
+.btn-acessar:hover {
+    background-color: #a77d5e;        /* muda para marrom mais escuro no hover */
+}
+
+/* Imagem à esquerda do cabeçalho */
+.header-logo {
+    height: 120px;                    /* altura da imagem */
+    width: auto;                     /* ajusta largura proporcional */
+    border-radius: 8px;              /* opcional: bordas levemente arredondadas */
+
+}
+
+#footer {
+    background-color: rgb(131, 66, 41); /* mesma cor da faixa do cabeçalho */
+    color: white;                       /* cor do texto */
+    text-align: center;                 /* centraliza o texto */
+    padding: 20px 0;                    /* espaçamento interno (altura da faixa) */
+    margin-top: 40px;                   /* separa o footer do carrossel */
+    font-size: 0.95rem;                 /* tamanho levemente menor que o corpo */
+    box-shadow: 0 -4px 8px rgba(0,0,0,0.2); /* sombra suave acima do footer */
+}
+
+#footer p {
+    margin: 5px 0;                      /* espaçamento entre linhas */
+}
+
+#sobre {
+    text-align: center;                     /* centraliza todo o conteúdo */
+    margin: 60px auto;                      /* espaçamento em cima e embaixo */
+    padding: 40px 20px;                     /* espaço interno da faixa */
+    background-color: #f8e1d4;              /* cor de fundo suave */
+    border-radius: 15px;                    /* bordas arredondadas */
+    max-width: 900px;                       /* limita a largura (centralizada) */
+    box-shadow: 0 6px 18px rgba(148, 82, 2, 0.782);
+    
+}
+
+#sobre h2 {
+    font-size: 2rem;                        /* tamanho do título */
+    color: rgb(131, 66, 41);              /* cor do texto principal */
+    margin-bottom: 15px;                    /* espaço abaixo do título */
+    font-weight: bold;                      /* deixa o nome mais destacado */
+}
+
+#sobre p {
+    font-size: 1.1rem;                      /* tamanho do texto */
+    color: #4d342f;                       /* cor de texto marrom escuro */
+    line-height: 1.6;                       /* espaçamento entre linhas */
+    max-width: 750px;                       /* mantém o texto bem formatado */
+    margin: 0 auto;                         /* centraliza o parágrafo */
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Seção dos cards */
+#cards {
+    margin: 60px auto;
+    padding: 20px;
+    max-width: 1200px;
+}
+
+/* Container flex */
+.cards-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px; /* espaço entre os cards */
+}
+
+/* Card individual */
+.card-pizza {
+    background-color: #fffbeb;
+    width: 100%;
+    max-width: 320px;      /* formato retrato */
+    min-height: 420px;     /* altura maior que largura */
+    border-radius: 20px;   /* bordas arredondadas */
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(148, 82, 2, 0.782);
+    transition: transform 0.3s ease;
+}
+
+/* Animação suave */
+.card-pizza:hover {
+    transform: translateY(-8px);
+}
+
+.card-pizza h4 {
+    font-size: 1.5rem;
+    color: rgb(131, 66, 41);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.card-pizza p {
+    font-size: 1.05rem;
+    color: #4d342f;
+    line-height: 1.6;
+}
+
+/* Círculo externo (cor editável) */
+.circle-outer {
+    width: 120px;
+    height: 120px;
+    background-color: #c89b7b;
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle-inner {
+    width: 110px;   /* <<< aumentou aqui */
+    height: 110px;
+    background-color: white;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Responsivo (celular) */
+@media (max-width: 900px) {
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Descrição começa escondida */
+.card-pizza p {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+/* Quando passa o mouse no card */
+.card-pizza:hover p {
+    opacity: 1;
+    max-height: 200px;
+}
+
+/* Pequeno efeito de destaque no card ativo */
+.card-pizza:hover {
+    background-color: #fff3e0;
+}
+

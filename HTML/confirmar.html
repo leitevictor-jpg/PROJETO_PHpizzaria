@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIZZA HUB — Confirmação</title>
+  <link rel="stylesheet" href="/css/confirmar.css">
+  <link rel="icon" href="/Imagens/logoBackgroud.png">
+</head>
+<body>
+
+  <div class="top-bar">
+    <button id="cancelarPedido">Cancelar</button>
+    <span id="mensagemCliente">Escolha a opção</span>
+    <span id="tokenPedido">Token do pedido:</span>
+  </div>
+
+  <div class="container">
+    <img src="/Imagens/logoBackgroud_branco.png" alt="Logo Pizza Hub" class="logo">
+    <h1 class="titulo">PIZZA HUB</h1>
+    <p class="texto">
+      Escolha como prefere aproveitar sua refeição.<br>
+      Estamos aqui para oferecer praticidade e sabor em cada detalhe!
+    </p>
+
+    <div class="opcoes">
+      <div class="opcao" id="comerAqui">
+        <img src="/Imagens/fatiaPizza.png" alt="Comer aqui">
+        <span>Para comer aqui</span>
+      </div>
+
+      <div class="opcao" id="paraLevar">
+        <img src="/Imagens/caixa_pizza.png" alt="Para levar">
+        <span>Para levar</span>
+      </div>
+
+
+    </div>
+
+    <div id="containerLocalizacao" style="display:none;">
+      <h3>LOCALIZAÇÃO</h3>
+      <input type="text" id="rua" placeholder="Rua">
+      <input type="text" id="bairro" placeholder="Bairro">
+      <input type="text" id="numero" placeholder="Número">
+      <button id="btnSalvarLocalizacao">Salvar</button>
+    </div>
+
+  </div>
+
+  <script src="/js/confirmar.js"></script>
+</body>
+</html>

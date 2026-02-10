@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciamento</title>
+  <link rel="stylesheet" href="/css/adm.css">
+  <link rel="icon" href="/Imagens/logoBackgroud.png">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="perfil" id="perfil-btn">
+      <img src="/Imagens/PerfilFoto.jpg" alt="Foto do Gerente">
+      <span>Gerente</span>
+    </div>
+
+    <h3 class="tituloMenu">Gerenciamento</h3>
+
+    <ul class="menu">
+    <li id="menu-cliente" class="menu-item has-sub">
+      <div class="menu-title">Clientes</div>
+      <ul class="submenu">
+        <li class="subitem" data-action="editar">Editar Cliente</li>
+        <li class="subitem" data-action="listar">Listar Clientes</li>
+        <li class="subitem" data-action="excluir">Excluir Cliente</li>
+      </ul>
+    </li>
+
+    <li id="menu-pizza" class="menu-item has-sub">
+      <div class="menu-title">Pizzas</div>
+      <ul class="submenu">
+        <li class="subitem" data-action="cadastrar">Cadastrar Pizza</li>
+        <li class="subitem" data-action="minhas">Minhas Pizzas</li>
+        <li class="subitem" data-action="pedidos">Pedidos</li>
+      </ul>
+    </li>
+
+    <!-- Novo menu adicionado -->
+    <li id="menu-telapedido" class="menu-item">
+      <div class="menu-title">Visualizar TelaPedido</div>
+    </li>
+    </ul>
+
+
+    <button id="btnSair" class="btnSair">Sair</button>
+  </aside>
+
+  <main id="conteudoPrincipal">
+    <h2>Bem-vindo ao painel de gerenciamento!</h2>
+    <p>Selecione uma opção no menu lateral.</p>
+  </main>
+  
+  <script src="/js/config.js"></script>
+  <script src="/js/adm.js"></script>
+</body>
+</html>
