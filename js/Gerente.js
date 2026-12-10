@@ -26,7 +26,7 @@ form.addEventListener("submit", async (event) => {
     }
 
     // login ok
-    window.location.href = "/HTML/adm.html";
+    window.location.href = "/adm.html";
 
   } catch (err) {
     console.error(err);

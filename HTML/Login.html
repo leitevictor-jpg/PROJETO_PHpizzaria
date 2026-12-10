@@ -9,9 +9,6 @@
     <link rel="icon" href="/Imagens/logoBackgroud.png">
 </head>
 
-    <footer class="login-footer">
-    <span> © 2025 Pizza Hub - Todos os direitos reservados. </span>
-    </footer>
 
 <body>
 
@@ -26,12 +23,12 @@
             <h2 class= "animation" style="--i:0;" >Login</h2>
             <form action="#">
                 <div class="input-box animation" style="--i:1;">
-                    <input type="text" required>
+                    <input type="text" id="login-nome" name="nome" autocomplete="username" required>
                     <label>Usuário</label>
                 </div>
 
                 <div class="input-box animation" style="--i:2; ">
-                    <input type="password" required>
+                    <input type="password" id="login-senha" name="senha" autocomplete="current-password" required>
                     <label>Senha</label>
                 </div>
 
@@ -54,17 +51,17 @@
             <h2 class ="animation" >Cadastro</h2>
             <form action="#">
                 <div class="input-box animation">
-                    <input type="text" required>
+                    <input type="text" id="cadastro-nome" name="nome" autocomplete="name" required>
                     <label>Usuário</label>
                 </div>
 
                  <div class="input-box animation">
-                    <input type="text" required>
+                    <input type="tel" id="cadastro-telefone" name="telefone" autocomplete="tel" required>
                     <label>Telefone</label>
                 </div>
 
                 <div class="input-box animation">
-                    <input type="password" required>
+                    <input type="password" id="cadastro-senha" name="senha" autocomplete="new-password" required>
                     <label>Senha</label>
                 </div>
 
@@ -92,7 +89,7 @@
 
     <footer class="login-footer">
     <span>© 2025 Pizza Hub - Todos os direitos reservados.</span>
-    <a href="/HTML/Gerente.html" class="gerente-link">Acesso para Gerente</a>
+    <a href="/Gerente.html" class="gerente-link">Acesso para Gerente</a>
     </footer>
 
 

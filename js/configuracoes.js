@@ -66,7 +66,7 @@ btnSalvar.addEventListener("click", async () => {
 
 const btnVoltar = document.getElementById('btnVoltar');
 btnVoltar.addEventListener('click', () => {
-  window.location.href = '/HTML/PEDI.html'; // ou o nome da sua tela de pedidos
+  window.location.href = '/PEDI.html'; // ou o nome da sua tela de pedidos
 });
 
 carregarDados();

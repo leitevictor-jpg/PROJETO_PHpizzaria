@@ -14,8 +14,8 @@ const registerForm = document.querySelector('.form-box.register form');
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
-  const nome = loginForm.querySelector('input[type="text"]').value.trim();
-  const senha = loginForm.querySelector('input[type="password"]').value.trim();
+  const nome = document.getElementById('login-nome').value.trim();
+  const senha = document.getElementById('login-senha').value.trim();
 
   if (!nome || !senha) {
     alert('Preencha todos os campos!');
@@ -34,7 +34,7 @@ loginForm.addEventListener('submit', async (e) => {
     if (data.success) {
       localStorage.setItem("idCliente", data.idCliente);
       localStorage.setItem("nomeCliente", data.nome);
-      window.location.href = '/HTML/PEDI.html';
+      window.location.href = '/PEDI.html';
     } else {
       alert(data.error || 'Usuário ou senha incorretos.');
     }
@@ -48,10 +48,9 @@ loginForm.addEventListener('submit', async (e) => {
 registerForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
-  const inputs = registerForm.querySelectorAll('input[type="text"]');
-  const nome = inputs[0].value.trim();
-  const telefone = inputs[1].value.trim();
-  const senha = registerForm.querySelector('input[type="password"]').value.trim();
+  const nome = document.getElementById('cadastro-nome').value.trim();
+  const telefone = document.getElementById('cadastro-telefone').value.trim();
+  const senha = document.getElementById('cadastro-senha').value.trim();
 
   if (!nome || !telefone || !senha) {
     alert('Preencha todos os campos!');
@@ -70,7 +69,7 @@ registerForm.addEventListener('submit', async (e) => {
     if (data.success) {
       localStorage.setItem("idCliente", data.cliente.idCliente);
       localStorage.setItem("nomeCliente", data.cliente.nome);
-      window.location.href = '/HTML/PEDI.html';
+      window.location.href = '/PEDI.html';
     } else {
       alert(data.error || 'Erro ao cadastrar.');
     }

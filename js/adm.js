@@ -9,8 +9,21 @@ const perfilNomeSidebar = perfilBtn.querySelector('span');
 
 
 // Redireciona para tela gerente
-btnSair.addEventListener('click', () => {
-  window.location.href = "/HTML/gerente.html";
+// Encerrar sessão do gerente
+btnSair.addEventListener('click', async () => {
+  try {
+    const resp = await fetch("/api/gerente/logout", {
+      method: "POST"
+    });
+
+    if (!resp.ok) throw new Error("Erro ao sair");
+
+    window.location.href = "/Gerente.html";
+
+  } catch (err) {
+    alert("Não foi possível encerrar a sessão.");
+    console.error(err);
+  }
 });
 
 
@@ -18,7 +31,7 @@ btnSair.addEventListener('click', () => {
 const menuTelaPedido = document.getElementById('menu-telapedido');
 
 menuTelaPedido.addEventListener('click', () => {
-  window.location.href = "/HTML/PEDI.html";
+  window.location.href = "/PEDI.html";
 });
 
 
@@ -258,16 +271,32 @@ function abrirConfigGerente() {
       return;
     }
 
-    await fetch("http://localhost:3000/api/gerente/credenciais", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ login, senha })
-    });
+    
+try {
+  const resp = await fetch("http://localhost:3000/api/gerente/credenciais", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ login, senha })
+      });
 
-    overlay.remove();
-    alert("Credenciais atualizadas. Faça login novamente.");
+      const data = await resp.json();
 
-    window.location.href = "/HTML/gerente.html";
+      if (!resp.ok) {
+        alert(data.error || "Não foi possível atualizar as credenciais.");
+        return;
+      }
+
+      overlay.remove();
+
+      alert("Credenciais atualizadas. Faça login novamente.");
+
+      window.location.href = "/Gerente.html";
+
+    } catch (err) {
+      console.error("Erro ao atualizar credenciais:", err);
+      alert("Não foi possível conectar ao servidor.");
+    }
+
   };
 }
 
@@ -673,7 +702,7 @@ async function abrirPainelPedidosCozinha() {
 
       try {
         const resp = await fetch(
-          `http://localhost:3000/api/pedido/token/${token}`,
+          `http://localhost:3000/api/pedidos/admin/${token}`,
           { method: "DELETE" }
         );
 

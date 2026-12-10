@@ -291,7 +291,7 @@ async function enviarPedido(valorTotal) {
     updateCartUI();
 
     // 🔹 REDIRECIONA
-    window.location.href = "/HTML/confirmar.html";
+    window.location.href = "/confirmar.html";
 
 
   } catch (err) {
@@ -523,10 +523,10 @@ navBtns.forEach(btn => {
   });
 });
 
-sairBtn.onclick = () => window.location.href = "/HTML/Login.html";
+sairBtn.onclick = () => window.location.href = "/Login.html";
 
 btnConfig.onclick = () => {
-  window.location.href = "/HTML/configuracoes.html";
+  window.location.href = "/configuracoes.html";
 };
 
 

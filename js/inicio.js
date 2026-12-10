@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const btnVoltar = document.getElementById('btnVoltar');
   btnVoltar.addEventListener('click', () => {
-  window.location.href = '/HTML/inicio.html'; // ou o nome da sua tela de pedidos
+  window.location.href = '/inicio.html'; // ou o nome da sua tela de pedidos
 }); 
 });
 
@@ -281,9 +281,6 @@ DELETE FROM pedido WHERE idped = $1
 |___ Primeiro exclui os itens do pedido (item_pedido), depois exclui o pedido em si (pedido) para manter a integridade referencial do banco de dados
 
 ----------------------------------------------------------------------------------------------------------------------------------------------
-
-
-
 
 
 

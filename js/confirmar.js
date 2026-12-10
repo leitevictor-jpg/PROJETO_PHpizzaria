@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Redireciona para a página correta ao clicar
   opcaoComerAqui.addEventListener('click', () => {
-    window.location.href = '/HTML/PagamentoAqui.html';
+    window.location.href = '/PagamentoAqui.html';
   });
 
   /* ======================================================
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 🔧 AJUSTE: proteção caso o usuário atualize a página ou perca sessão
   if (!token || !idPedido) {
     alert("Sessão do pedido expirada. Faça o pedido novamente.");
-    window.location.href = "/HTML/pedi.html";
+    window.location.href = "/pedi.html";
     return;
   }
 
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.removeItem("idPedido");
 
       alert("Pedido cancelado com sucesso!");
-      window.location.href = "/pedi.html";
+      window.location.href = "/PEDI.html";
 
     } catch (err) {
       console.error(err);
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
       alert("Endereço salvo com sucesso!");
 
       // Redireciona para a tela de pagamento
-      window.location.href = '/HTML/PagamentoLevar.html';
+      window.location.href = '/PagamentoLevar.html';
 
     } catch (err) {
       console.error(err);
